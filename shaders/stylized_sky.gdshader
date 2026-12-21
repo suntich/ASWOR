@@ -3,17 +3,17 @@ shader_type sky;
 // 新海诚 + 宫崎骏风格天空着色器
 // 深蓝到浅蓝渐变 + 体积感积云 + 漩涡/环形卷云 + 太阳光晕
 
-uniform vec3 zenith_color : source_color = vec3(0.09, 0.27, 0.62);
-uniform vec3 mid_sky_color : source_color = vec3(0.24, 0.52, 0.86);
-uniform vec3 horizon_color : source_color = vec3(0.76, 0.88, 0.98);
-uniform vec3 ground_color : source_color = vec3(0.45, 0.55, 0.42);
+uniform vec3 zenith_color : source_color = vec3(0.122, 0.306, 0.604);   // #1F4E9A
+uniform vec3 mid_sky_color : source_color = vec3(0.24, 0.52, 0.84);
+uniform vec3 horizon_color : source_color = vec3(0.561, 0.757, 0.910);  // #8FC1E8
+uniform vec3 ground_color : source_color = vec3(0.42, 0.52, 0.36);
 
-uniform vec3 sun_color : source_color = vec3(1.0, 0.95, 0.82);
+uniform vec3 sun_color : source_color = vec3(1.0, 0.886, 0.690);        // #FFE2B0
 uniform float sun_size : hint_range(0.005, 0.1) = 0.032;
-uniform vec3 cloud_lit_color : source_color = vec3(1.0, 0.99, 0.95);
-uniform vec3 cloud_shadow_color : source_color = vec3(0.56, 0.68, 0.84);
+uniform vec3 cloud_lit_color : source_color = vec3(1.0, 0.973, 0.902);  // #FFF8E6
+uniform vec3 cloud_shadow_color : source_color = vec3(0.431, 0.529, 0.659); // #6E87A8
 uniform float cloud_speed : hint_range(0.0, 0.05) = 0.008;
-uniform float cloud_coverage : hint_range(0.2, 0.8) = 0.48;
+uniform float cloud_coverage : hint_range(0.2, 0.8) = 0.46;
 
 float hash(vec2 p) {
 	return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);

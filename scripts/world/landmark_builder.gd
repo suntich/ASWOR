@@ -25,6 +25,7 @@ func _ready() -> void:
 	_build_windmill(Vector2(54.0, -108.0), -0.3)
 	_build_windmill(Vector2(-70.0, -124.0), 0.8)
 	_build_aqueduct_bridge(Vector2(-56.0, -172.0))
+	_build_colossus_cliff(Vector2(-150.0, -145.0))
 	_build_path_fences()
 	_build_stylized_trees()
 
@@ -317,3 +318,56 @@ func _build_stylized_trees() -> void:
 		crown.material_override = foliage_mat
 		crown.position.y = 4.2
 		root.add_child(crown)
+
+func _build_colossus_cliff(pos_xz: Vector2) -> void:
+	var root := Node3D.new()
+	root.name = "ColossusCliff"
+	root.position = Vector3(pos_xz.x, _ground_y(pos_xz) - 6.0, pos_xz.y)
+	root.rotation.y = 0.72
+	add_child(root)
+
+	var vine_mat := _make_mat(Color(0.28, 0.48, 0.23))
+
+	# 巨像头颅主岩体（参考图 04）
+	var head := MeshInstance3D.new()
+	var hm := SphereMesh.new()
+	hm.radius = 22.0
+	hm.height = 52.0
+	head.mesh = hm
+	head.material_override = _mat_stone
+	head.position = Vector3(0.0, 26.0, 0.0)
+	head.rotation.x = 0.35
+	root.add_child(head)
+
+	# 鼻梁与眉骨轮廓
+	var nose := MeshInstance3D.new()
+	var nm := PrismMesh.new()
+	nm.size = Vector3(8.0, 14.0, 10.0)
+	nose.mesh = nm
+	nose.material_override = _mat_stone
+	nose.position = Vector3(0.0, 23.0, 19.0)
+	nose.rotation.x = 0.42
+	root.add_child(nose)
+
+	# 顶部藤蔓植被冠
+	var moss := MeshInstance3D.new()
+	var mm := SphereMesh.new()
+	mm.radius = 20.0
+	mm.height = 14.0
+	moss.mesh = mm
+	moss.material_override = vine_mat
+	moss.position = Vector3(0.0, 46.0, -4.0)
+	root.add_child(moss)
+
+	# 山谷一排肋骨状白色巨石
+	var rib_mesh := BoxMesh.new()
+	rib_mesh.size = Vector3(2.8, 22.0, 5.5)
+	for i in range(9):
+		var rib := MeshInstance3D.new()
+		rib.mesh = rib_mesh
+		rib.material_override = _mat_stone
+		var t := float(i) / 8.0
+		rib.position = Vector3(24.0 + i * 11.0, 4.0 - t * 3.0, 12.0 + sin(t * PI) * 8.0)
+		rib.rotation.z = -0.35
+		rib.scale = Vector3.ONE * (1.0 - t * 0.45)
+		root.add_child(rib)

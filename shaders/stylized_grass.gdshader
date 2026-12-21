@@ -4,12 +4,13 @@ render_mode cull_disabled, diffuse_toon, specular_toon;
 // 风格化金色麦田与草地着色器（MultiMesh GPU 实例化）
 // 支持风场波浪起伏、草尖暖黄高亮与草根冷蓝阴影
 
-uniform vec3 base_color : source_color = vec3(0.42, 0.56, 0.20);
-uniform vec3 tip_color : source_color = vec3(0.92, 0.76, 0.30);
-uniform vec3 shadow_tint : source_color = vec3(0.32, 0.44, 0.62);
+uniform vec3 base_color : source_color = vec3(0.420, 0.478, 0.165);   // #6B7A2A
+uniform vec3 tip_color : source_color = vec3(0.949, 0.769, 0.353);    // #F2C45A
+uniform vec3 shadow_tint : source_color = vec3(0.361, 0.498, 0.659);  // #5C7FA8
 uniform vec2 wind_dir = vec2(0.8, 0.4);
 uniform float wind_speed : hint_range(0.2, 4.0) = 1.6;
 uniform float wind_strength : hint_range(0.0, 0.8) = 0.28;
+uniform vec3 player_pos = vec3(0.0, -100.0, 0.0);
 
 varying float v_height;
 
@@ -23,6 +24,17 @@ void vertex() {
 	float sway = (wave * 0.65 + gust * 0.55) * wind_strength * (v_height * v_height);
 	VERTEX.x += dir.x * sway;
 	VERTEX.z += dir.y * sway;
+
+	// 角色走过时将草叶向外压弯
+	vec2 to_grass = world_pos.xz - player_pos.xz;
+	float pdist = length(to_grass);
+	if (pdist < 1.9 && pdist > 0.001) {
+		float push = (1.0 - pdist / 1.9) * 0.85 * v_height;
+		vec2 push_dir = to_grass / pdist;
+		VERTEX.x += push_dir.x * push;
+		VERTEX.z += push_dir.y * push;
+		VERTEX.y -= push * 0.38;
+	}
 }
 
 void fragment() {

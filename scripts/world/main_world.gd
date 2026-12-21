@@ -5,6 +5,7 @@ extends Node3D
 @onready var _terrain: TerrainGenerator = $Terrain
 @onready var _player: PlayerController = $Player
 @onready var _intro_camera: Camera3D = $IntroCamera
+@onready var _grass_field: Node = $GrassField
 
 var _intro_active: bool = true
 var _intro_elapsed: float = 0.0
@@ -24,6 +25,8 @@ func _ready() -> void:
 	_intro_camera.look_at(Vector3(10.0, spawn_y + 18.0, -180.0), Vector3.UP)
 
 func _process(delta: float) -> void:
+	if _grass_field and _grass_field.has_method("update_player_position"):
+		_grass_field.update_player_position(_player.global_position)
 	if not _intro_active:
 		return
 	_intro_elapsed += delta

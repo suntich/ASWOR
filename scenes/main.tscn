@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3]
+[gd_scene load_steps=17 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/main_world.gd" id="1_main"]
 [ext_resource type="Shader" path="res://shaders/stylized_sky.gdshader" id="2_sky_shader"]
@@ -10,6 +10,8 @@
 [ext_resource type="Shader" path="res://shaders/stylized_grass.gdshader" id="8_grass_shader"]
 [ext_resource type="Script" path="res://scripts/world/grass_field.gd" id="9_grass_field"]
 [ext_resource type="Script" path="res://scripts/world/ambient_life.gd" id="10_ambient"]
+[ext_resource type="Script" path="res://scripts/world/flower_field.gd" id="11_flowers"]
+[ext_resource type="Shader" path="res://shaders/post_atmosphere.gdshader" id="12_post_fx"]
 
 [sub_resource type="ShaderMaterial" id="Mat_sky"]
 shader = ExtResource("2_sky_shader")
@@ -44,6 +46,9 @@ adjustment_saturation = 1.12
 render_priority = 0
 shader = ExtResource("3_terrain_shader")
 
+[sub_resource type="ShaderMaterial" id="Mat_post_fx"]
+shader = ExtResource("12_post_fx")
+
 [node name="Main" type="Node3D"]
 script = ExtResource("1_main")
 
@@ -72,8 +77,24 @@ script = ExtResource("9_grass_field")
 terrain_path = NodePath("../Terrain")
 grass_shader = ExtResource("8_grass_shader")
 
+[node name="FlowerField" type="Node3D" parent="."]
+script = ExtResource("11_flowers")
+terrain_path = NodePath("../Terrain")
+
 [node name="AmbientLife" type="Node3D" parent="."]
 script = ExtResource("10_ambient")
+
+[node name="PostAtmosphere" type="CanvasLayer" parent="."]
+layer = -1
+
+[node name="AtmosphereRect" type="ColorRect" parent="PostAtmosphere"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+material = SubResource("Mat_post_fx")
 
 [node name="Player" parent="." instance=ExtResource("6_player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 12)

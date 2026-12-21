@@ -21,8 +21,12 @@
 
 ### 已完成（M2）
 - [x] 动态金色麦田与草地 GPU 实例化（`MultiMeshInstance3D` + `shaders/stylized_grass.gdshader`，支持风场波浪起伏、草尖暖黄高亮与冷蓝阴影，自动避开石板小路）
+- [x] 地形缓慢移动的云影投影（`shaders/terrain_stylized.gdshader`）
+- [x] 野花丛 GPU 实例化（`scripts/world/flower_field.gd`：红色罂粟、白色雏菊、蓝色小花）
+- [x] 屏幕空间轻量后处理（`shaders/post_atmosphere.gdshader`：柔和丁达尔光束与轻微暗角，兼容 Mobile 渲染器）
 - [x] 环境生命感系统（`scripts/world/ambient_life.gd`：盘旋的白色飞鸟群 + 飘落的金色叶片/花瓣粒子）
-- [x] 起始区域美术细化（石板小路两侧木质围栏、风格化圆冠树木）
+- [x] 起始区域美术细化（农舍半木结构横梁、烟囱、门窗色块，石板小路木质围栏、风格化圆冠树木）
+- [x] M2 视觉规范文档（`docs/m2_visual_guide.md`）
 
 ### 进行中
 - [ ] 无（等待下一步指示；注：**当前环境无法完成 Android APK 构建**，本地与自动打包需在具备 Godot 4.3 + Android SDK 的环境中执行）

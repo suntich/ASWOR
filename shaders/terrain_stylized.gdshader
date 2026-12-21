@@ -10,6 +10,8 @@ uniform vec3 path_stone : source_color = vec3(0.76, 0.71, 0.60);
 uniform vec3 path_edge : source_color = vec3(0.56, 0.50, 0.38);
 uniform vec3 poppy_red : source_color = vec3(0.86, 0.28, 0.24);
 uniform vec3 shadow_tint : source_color = vec3(0.32, 0.42, 0.62);
+uniform float cloud_shadow_strength : hint_range(0.0, 0.5) = 0.22;
+uniform float cloud_shadow_speed : hint_range(0.0, 0.1) = 0.018;
 
 varying vec3 v_world_pos;
 
@@ -57,6 +59,11 @@ void fragment() {
 	float stone_pattern = smoothstep(0.2, 0.8, noise2(wp * 1.6));
 	vec3 road_col = mix(path_edge, path_stone, stone_pattern);
 	base_col = mix(base_col, road_col, path_mask);
+
+	// 缓慢移动的云影（让大地有风吹云动的明暗层次）
+	vec2 cloud_uv = wp * 0.014 + vec2(TIME * cloud_shadow_speed, TIME * cloud_shadow_speed * 0.45);
+	float cloud_mask = smoothstep(0.46, 0.78, noise2(cloud_uv) * 0.7 + noise2(cloud_uv * 2.1) * 0.3);
+	base_col = mix(base_col, base_col * mix(vec3(1.0), vec3(0.68, 0.78, 0.94), cloud_shadow_strength * 2.2), cloud_mask);
 
 	ALBEDO = base_col;
 	ROUGHNESS = mix(0.88, 0.72, path_mask);

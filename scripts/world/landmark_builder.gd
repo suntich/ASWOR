@@ -153,6 +153,43 @@ func _build_cottage(pos_xz: Vector2, rot_y: float) -> void:
 	roof.position.y = 5.6
 	root.add_child(roof)
 
+	# 烟囱
+	var chimney := MeshInstance3D.new()
+	var cm := BoxMesh.new()
+	cm.size = Vector3(0.95, 2.2, 0.95)
+	chimney.mesh = cm
+	chimney.material_override = _mat_stone
+	chimney.position = Vector3(2.0, 6.2, -1.2)
+	root.add_child(chimney)
+
+	# 半木结构横梁
+	var beam := MeshInstance3D.new()
+	var bmm := BoxMesh.new()
+	bmm.size = Vector3(6.7, 0.25, 5.4)
+	beam.mesh = bmm
+	beam.material_override = _mat_wood
+	beam.position.y = 2.6
+	root.add_child(beam)
+
+	# 暖黄窗户与木门
+	var win_mat := _make_mat(Color(0.96, 0.84, 0.56))
+	var win_mesh := BoxMesh.new()
+	win_mesh.size = Vector3(0.9, 1.0, 0.12)
+	for wx in [-1.6, 1.6]:
+		var win := MeshInstance3D.new()
+		win.mesh = win_mesh
+		win.material_override = win_mat
+		win.position = Vector3(wx, 2.2, 2.62)
+		root.add_child(win)
+
+	var door := MeshInstance3D.new()
+	var dm := BoxMesh.new()
+	dm.size = Vector3(1.1, 2.0, 0.16)
+	door.mesh = dm
+	door.material_override = _mat_wood
+	door.position = Vector3(0.0, 1.0, 2.62)
+	root.add_child(door)
+
 func _build_windmill(pos_xz: Vector2, rot_y: float) -> void:
 	var root := Node3D.new()
 	root.name = "Windmill"

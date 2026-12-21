@@ -72,8 +72,9 @@ void fragment() {
 
 void light() {
 	float ndl = dot(NORMAL, LIGHT);
-	// 柔和两阶卡通光影，冷蓝暗部 + 暖黄亮部
-	float lit = smoothstep(-0.08, 0.22, ndl);
-	vec3 light_col = mix(shadow_tint * 0.45, LIGHT_COLOR * ATTENUATION, lit);
-	DIFFUSE_LIGHT += light_col * 0.95;
+	// 柔和两阶卡通光影，严格控制亮度防止 Mobile 渲染器过曝
+	float lit = smoothstep(-0.10, 0.25, ndl);
+	vec3 direct = LIGHT_COLOR * ATTENUATION * lit * 0.72;
+	vec3 ambient_shadow = shadow_tint * (1.0 - lit) * 0.32;
+	DIFFUSE_LIGHT += (direct + ambient_shadow) * ALBEDO;
 }

@@ -4,8 +4,8 @@ shader_type canvas_item;
 // 1. 轻微暖阳丁达尔光晕（画面右上角）
 // 2. 极克制的电影感暗角
 
-uniform float vignette_strength : hint_range(0.0, 0.6) = 0.18;
-uniform float sun_beam_strength : hint_range(0.0, 0.4) = 0.14;
+uniform float vignette_strength : hint_range(0.0, 0.6) = 0.16;
+uniform float sun_beam_strength : hint_range(0.0, 0.4) = 0.06;
 uniform vec2 sun_screen_pos = vec2(0.76, 0.18);
 uniform vec3 sun_beam_color : source_color = vec3(1.0, 0.94, 0.78);
 

@@ -34,7 +34,8 @@ void fragment() {
 
 void light() {
 	float ndl = dot(NORMAL, LIGHT);
-	float lit = smoothstep(-0.25, 0.35, ndl);
-	vec3 light_col = mix(shadow_tint * 0.55, LIGHT_COLOR * ATTENUATION, lit);
-	DIFFUSE_LIGHT += light_col * 0.95;
+	float lit = smoothstep(-0.20, 0.32, ndl);
+	vec3 direct = LIGHT_COLOR * ATTENUATION * lit * 0.70;
+	vec3 ambient_shadow = shadow_tint * (1.0 - lit) * 0.30;
+	DIFFUSE_LIGHT += (direct + ambient_shadow) * ALBEDO;
 }

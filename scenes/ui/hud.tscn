@@ -1,0 +1,168 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/hud_controller.gd" id="1_hud"]
+[ext_resource type="Script" path="res://scripts/ui/virtual_joystick.gd" id="2_joy"]
+
+[sub_resource type="StyleBoxFlat" id="Style_hp_bg"]
+bg_color = Color(0.1, 0.12, 0.16, 0.55)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="Style_hp_fill"]
+bg_color = Color(0.86, 0.34, 0.3, 0.92)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="Style_stamina_fill"]
+bg_color = Color(0.42, 0.84, 0.54, 0.9)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("1_hud")
+
+[node name="CameraDragPad" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 420.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="MarginTopLeft" type="MarginContainer" parent="."]
+offset_left = 20.0
+offset_top = 18.0
+offset_right = 260.0
+offset_bottom = 78.0
+
+[node name="VBox" type="VBoxContainer" parent="MarginTopLeft"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="HPBar" type="ProgressBar" parent="MarginTopLeft/VBox"]
+custom_minimum_size = Vector2(220, 18)
+layout_mode = 2
+theme_override_styles/background = SubResource("Style_hp_bg")
+theme_override_styles/fill = SubResource("Style_hp_fill")
+value = 100.0
+show_percentage = false
+
+[node name="StaminaBar" type="ProgressBar" parent="MarginTopLeft/VBox"]
+custom_minimum_size = Vector2(180, 12)
+layout_mode = 2
+theme_override_styles/background = SubResource("Style_hp_bg")
+theme_override_styles/fill = SubResource("Style_stamina_fill")
+value = 100.0
+show_percentage = false
+
+[node name="MinimapFrame" type="Panel" parent="."]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -138.0
+offset_top = 18.0
+offset_right = -20.0
+offset_bottom = 136.0
+grow_horizontal = 0
+theme_override_styles/panel = SubResource("Style_hp_bg")
+
+[node name="MinimapLabel" type="Label" parent="MinimapFrame"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "金色原野"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ControlsRoot" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="VirtualJoystick" type="Control" parent="ControlsRoot"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 36.0
+offset_top = -196.0
+offset_right = 196.0
+offset_bottom = -36.0
+grow_vertical = 0
+script = ExtResource("2_joy")
+
+[node name="ActionButtons" type="Control" parent="ControlsRoot"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -260.0
+offset_top = -220.0
+offset_right = -20.0
+offset_bottom = -20.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="AttackBtn" type="Button" parent="ControlsRoot/ActionButtons"]
+layout_mode = 0
+offset_left = 128.0
+offset_top = 88.0
+offset_right = 216.0
+offset_bottom = 176.0
+text = "攻击"
+
+[node name="JumpBtn" type="Button" parent="ControlsRoot/ActionButtons"]
+layout_mode = 0
+offset_left = 148.0
+offset_top = 12.0
+offset_right = 216.0
+offset_bottom = 76.0
+text = "跳跃"
+
+[node name="DodgeBtn" type="Button" parent="ControlsRoot/ActionButtons"]
+layout_mode = 0
+offset_left = 44.0
+offset_top = 114.0
+offset_right = 112.0
+offset_bottom = 178.0
+text = "闪避"
+
+[node name="SkillBtn" type="Button" parent="ControlsRoot/ActionButtons"]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 34.0
+offset_right = 128.0
+offset_bottom = 98.0
+text = "技能"
+
+[node name="InteractBtn" type="Button" parent="ControlsRoot/ActionButtons"]
+layout_mode = 0
+offset_left = -16.0
+offset_top = 60.0
+offset_right = 44.0
+offset_bottom = 116.0
+text = "交互"
+
+[connection signal="pressed" from="ControlsRoot/ActionButtons/AttackBtn" to="." method="_on_attack_pressed"]
+[connection signal="pressed" from="ControlsRoot/ActionButtons/JumpBtn" to="." method="_on_jump_pressed"]
+[connection signal="pressed" from="ControlsRoot/ActionButtons/DodgeBtn" to="." method="_on_dodge_pressed"]
+[connection signal="pressed" from="ControlsRoot/ActionButtons/SkillBtn" to="." method="_on_skill_pressed"]
+[connection signal="pressed" from="ControlsRoot/ActionButtons/InteractBtn" to="." method="_on_interact_pressed"]

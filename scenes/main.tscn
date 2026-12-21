@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene load_steps=14 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/main_world.gd" id="1_main"]
 [ext_resource type="Shader" path="res://shaders/stylized_sky.gdshader" id="2_sky_shader"]
@@ -7,6 +7,9 @@
 [ext_resource type="Script" path="res://scripts/world/landmark_builder.gd" id="5_landmarks"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="6_player"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="7_hud"]
+[ext_resource type="Shader" path="res://shaders/stylized_grass.gdshader" id="8_grass_shader"]
+[ext_resource type="Script" path="res://scripts/world/grass_field.gd" id="9_grass_field"]
+[ext_resource type="Script" path="res://scripts/world/ambient_life.gd" id="10_ambient"]
 
 [sub_resource type="ShaderMaterial" id="Mat_sky"]
 shader = ExtResource("2_sky_shader")
@@ -63,6 +66,14 @@ terrain_material = SubResource("Mat_terrain")
 [node name="Landmarks" type="Node3D" parent="."]
 script = ExtResource("5_landmarks")
 terrain_path = NodePath("../Terrain")
+
+[node name="GrassField" type="MultiMeshInstance3D" parent="."]
+script = ExtResource("9_grass_field")
+terrain_path = NodePath("../Terrain")
+grass_shader = ExtResource("8_grass_shader")
+
+[node name="AmbientLife" type="Node3D" parent="."]
+script = ExtResource("10_ambient")
 
 [node name="Player" parent="." instance=ExtResource("6_player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 12)

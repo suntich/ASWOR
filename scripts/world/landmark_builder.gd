@@ -25,6 +25,8 @@ func _ready() -> void:
 	_build_windmill(Vector2(54.0, -108.0), -0.3)
 	_build_windmill(Vector2(-70.0, -124.0), 0.8)
 	_build_aqueduct_bridge(Vector2(-56.0, -172.0))
+	_build_path_fences()
+	_build_stylized_trees()
 
 func _process(delta: float) -> void:
 	for blades in _windmill_blades:
@@ -216,3 +218,65 @@ func _build_aqueduct_bridge(pos_xz: Vector2) -> void:
 		pillar.material_override = _mat_stone
 		pillar.position = Vector3(-24.0 + i * 12.0, 8.0, 0.0)
 		root.add_child(pillar)
+
+func _build_path_fences() -> void:
+	var post_mesh := BoxMesh.new()
+	post_mesh.size = Vector3(0.18, 1.15, 0.18)
+	var rail_mesh := BoxMesh.new()
+	rail_mesh.size = Vector3(0.1, 0.12, 3.2)
+
+	for side in [-1.0, 1.0]:
+		for i in range(10):
+			var z := 4.0 - i * 3.2
+			var path_x := sin(z * 0.032) * 14.0 + sin(z * 0.014) * 8.0
+			var x := path_x + side * 3.8
+			var y := _ground_y(Vector2(x, z))
+
+			var post := MeshInstance3D.new()
+			post.mesh = post_mesh
+			post.material_override = _mat_wood
+			post.position = Vector3(x, y + 0.5, z)
+			add_child(post)
+
+			if i < 9:
+				var rail := MeshInstance3D.new()
+				rail.mesh = rail_mesh
+				rail.material_override = _mat_wood
+				rail.position = Vector3(x, y + 0.78, z - 1.6)
+				add_child(rail)
+
+func _build_stylized_trees() -> void:
+	var foliage_mat := _make_mat(Color(0.29, 0.52, 0.24))
+	var trunk_mesh := CylinderMesh.new()
+	trunk_mesh.top_radius = 0.22
+	trunk_mesh.bottom_radius = 0.34
+	trunk_mesh.height = 3.2
+
+	var crown_mesh := SphereMesh.new()
+	crown_mesh.radius = 2.4
+	crown_mesh.height = 4.2
+
+	var tree_spots := [
+		Vector2(-18.0, -24.0),
+		Vector2(-32.0, -40.0),
+		Vector2(20.0, -38.0),
+		Vector2(36.0, -64.0),
+		Vector2(-24.0, -82.0),
+		Vector2(14.0, -112.0),
+	]
+	for spot in tree_spots:
+		var root := Node3D.new()
+		root.position = Vector3(spot.x, _ground_y(spot) - 0.2, spot.y)
+		add_child(root)
+
+		var trunk := MeshInstance3D.new()
+		trunk.mesh = trunk_mesh
+		trunk.material_override = _mat_wood
+		trunk.position.y = 1.6
+		root.add_child(trunk)
+
+		var crown := MeshInstance3D.new()
+		crown.mesh = crown_mesh
+		crown.material_override = foliage_mat
+		crown.position.y = 4.2
+		root.add_child(crown)

@@ -28,8 +28,11 @@ jobs:
 
       - name: Install Android Build Tools & Platform
         run: |
-          yes | sdkmanager --licenses > /dev/null
-          sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0"
+          SDK_PATH="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          SDKMANAGER=$(find "${SDK_PATH}/cmdline-tools" -name sdkmanager -type f | head -n 1)
+          echo "Using sdkmanager: ${SDKMANAGER}"
+          yes | "${SDKMANAGER}" --licenses > /dev/null || true
+          "${SDKMANAGER}" "platform-tools" "platforms;android-34" "build-tools;34.0.0"
 
       - name: Setup Debug Keystore
         run: |

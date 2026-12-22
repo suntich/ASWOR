@@ -263,7 +263,7 @@ func _build_path_fences() -> void:
 	var rail_mesh := BoxMesh.new()
 	rail_mesh.size = Vector3(0.1, 0.12, 3.2)
 
-	for side in [-1.0, 1.0]:
+	for side: float in [-1.0, 1.0]:
 		for i in range(10):
 			var z := 4.0 - i * 3.2
 			var path_x := sin(z * 0.032) * 14.0 + sin(z * 0.014) * 8.0

@@ -1,0 +1,103 @@
+{
+  "slime": {
+    "name": "史莱姆", "hp": 42.0, "damage": 8.0, "defense": 1.0, "speed": 3.2,
+    "detect_range": 15.0, "fov_deg": 160.0, "hearing_range": 9.0,
+    "attack_range": 1.9, "attack_cooldown": 1.8, "telegraph": 0.55,
+    "exp": 12, "gold": 3, "scale": 1.0, "color": [0.25, 0.78, 0.62],
+    "split": 2, "split_scale": 0.62, "split_hp_ratio": 0.5,
+    "drops": [{"item": "slime_gel", "chance": 1.0, "min": 1, "max": 2}],
+    "biome": ["wheat_plain", "flower_hills"], "behavior": "slime"
+  },
+  "fire_slime": {
+    "name": "火焰史莱姆", "hp": 36.0, "damage": 10.0, "defense": 1.0, "speed": 3.6,
+    "detect_range": 16.0, "fov_deg": 160.0, "hearing_range": 9.0,
+    "attack_range": 2.0, "attack_cooldown": 1.9, "telegraph": 0.5,
+    "exp": 16, "gold": 5, "scale": 0.95, "color": [0.95, 0.38, 0.14],
+    "split": 2, "split_scale": 0.62, "split_hp_ratio": 0.45, "fire_ground": true,
+    "drops": [{"item": "fire_core", "chance": 0.45, "min": 1, "max": 1}, {"item": "slime_gel", "chance": 1.0, "min": 1, "max": 1}],
+    "biome": ["colossus_valley", "flower_hills"], "behavior": "slime"
+  },
+  "ice_slime": {
+    "name": "冰史莱姆", "hp": 48.0, "damage": 9.0, "defense": 2.0, "speed": 2.9,
+    "detect_range": 15.0, "fov_deg": 160.0, "hearing_range": 9.0,
+    "attack_range": 1.9, "attack_cooldown": 2.0, "telegraph": 0.55,
+    "exp": 16, "gold": 5, "scale": 1.0, "color": [0.42, 0.78, 0.96],
+    "split": 2, "split_scale": 0.62, "split_hp_ratio": 0.5, "slow": 0.45,
+    "drops": [{"item": "ice_crystal", "chance": 0.45, "min": 1, "max": 1}, {"item": "slime_gel", "chance": 1.0, "min": 1, "max": 1}],
+    "biome": ["cloud_highland"], "behavior": "slime"
+  },
+  "poison_slime": {
+    "name": "毒史莱姆", "hp": 40.0, "damage": 7.0, "defense": 1.0, "speed": 3.3,
+    "detect_range": 15.0, "fov_deg": 160.0, "hearing_range": 9.0,
+    "attack_range": 1.9, "attack_cooldown": 1.9, "telegraph": 0.55,
+    "exp": 16, "gold": 5, "scale": 0.95, "color": [0.55, 0.78, 0.2],
+    "split": 2, "split_scale": 0.62, "split_hp_ratio": 0.5, "poison": 5.0,
+    "drops": [{"item": "poison_sac", "chance": 0.45, "min": 1, "max": 1}, {"item": "slime_gel", "chance": 1.0, "min": 1, "max": 1}],
+    "biome": ["flower_hills", "ancient_ruins"], "behavior": "slime"
+  },
+  "giant_slime": {
+    "name": "巨型史莱姆", "hp": 420.0, "damage": 18.0, "defense": 4.0, "speed": 2.6,
+    "detect_range": 22.0, "fov_deg": 200.0, "hearing_range": 14.0,
+    "attack_range": 3.8, "attack_cooldown": 2.6, "telegraph": 0.9,
+    "exp": 120, "gold": 40, "scale": 2.4, "color": [0.18, 0.68, 0.55], "elite": true,
+    "split": 0, "split_scale": 0.5, "split_hp_ratio": 0.5, "swallow": true, "slam": true,
+    "drops": [{"item": "giant_gel", "chance": 1.0, "min": 1, "max": 2}, {"item": "slime_gel", "chance": 1.0, "min": 2, "max": 4}],
+    "biome": ["wheat_plain"], "behavior": "slime"
+  },
+  "wolf": {
+    "name": "草原野狼", "hp": 55.0, "damage": 12.0, "defense": 2.0, "speed": 7.4,
+    "detect_range": 22.0, "fov_deg": 140.0, "hearing_range": 16.0,
+    "attack_range": 2.2, "attack_cooldown": 1.3, "telegraph": 0.4,
+    "exp": 22, "gold": 5, "scale": 1.0, "color": [0.48, 0.44, 0.4], "pack": true,
+    "drops": [{"item": "wolf_fang", "chance": 0.7, "min": 1, "max": 1}],
+    "biome": ["wheat_plain", "flower_hills"], "behavior": "wolf"
+  },
+  "stone_golem": {
+    "name": "石像魔像", "hp": 220.0, "damage": 24.0, "defense": 8.0, "speed": 2.0,
+    "detect_range": 16.0, "fov_deg": 120.0, "hearing_range": 12.0,
+    "attack_range": 3.6, "attack_cooldown": 2.8, "telegraph": 1.0,
+    "exp": 70, "gold": 15, "scale": 1.8, "color": [0.62, 0.6, 0.56], "weak_point": "back_core",
+    "drops": [{"item": "golem_core", "chance": 0.85, "min": 1, "max": 1}, {"item": "iron_ore", "chance": 0.6, "min": 1, "max": 2}],
+    "biome": ["colossus_valley", "ancient_ruins"], "behavior": "golem"
+  },
+  "vine_flower": {
+    "name": "藤蔓花妖", "hp": 70.0, "damage": 11.0, "defense": 1.0, "speed": 0.0,
+    "detect_range": 13.0, "fov_deg": 360.0, "hearing_range": 8.0,
+    "attack_range": 6.0, "attack_cooldown": 2.2, "telegraph": 0.7,
+    "exp": 26, "gold": 6, "scale": 1.2, "color": [0.86, 0.3, 0.42], "fire_weakness": 3.0,
+    "drops": [{"item": "flower_spore", "chance": 0.8, "min": 1, "max": 2}, {"item": "herb_red", "chance": 0.5, "min": 1, "max": 1}],
+    "biome": ["flower_hills", "ancient_ruins"], "behavior": "vine_flower"
+  },
+  "wind_sprite": {
+    "name": "风之精灵", "hp": 34.0, "damage": 9.0, "defense": 0.0, "speed": 8.0,
+    "detect_range": 20.0, "fov_deg": 180.0, "hearing_range": 12.0,
+    "attack_range": 2.4, "attack_cooldown": 1.6, "telegraph": 0.45,
+    "exp": 20, "gold": 4, "scale": 0.8, "color": [0.78, 0.92, 1.0], "flying": true, "ranged_weakness": true,
+    "drops": [{"item": "wind_feather", "chance": 0.75, "min": 1, "max": 1}],
+    "biome": ["cloud_highland", "colossus_valley"], "behavior": "wind_sprite"
+  },
+  "skeleton_knight": {
+    "name": "骷髅骑士", "hp": 150.0, "damage": 20.0, "defense": 6.0, "speed": 4.2,
+    "detect_range": 18.0, "fov_deg": 120.0, "hearing_range": 14.0,
+    "attack_range": 2.8, "attack_cooldown": 2.0, "telegraph": 0.65,
+    "exp": 55, "gold": 18, "scale": 1.15, "color": [0.86, 0.84, 0.76], "blocks": true,
+    "drops": [{"item": "bone_shard", "chance": 0.85, "min": 1, "max": 2}, {"item": "iron_ore", "chance": 0.35, "min": 1, "max": 1}],
+    "biome": ["ancient_ruins"], "behavior": "skeleton"
+  },
+  "giant_turtle": {
+    "name": "巨型岩龟", "hp": 360.0, "damage": 18.0, "defense": 12.0, "speed": 1.4,
+    "detect_range": 12.0, "fov_deg": 120.0, "hearing_range": 8.0,
+    "attack_range": 4.0, "attack_cooldown": 3.0, "telegraph": 1.1,
+    "exp": 90, "gold": 25, "scale": 2.8, "color": [0.42, 0.5, 0.42], "neutral": true, "chest_on_back": true,
+    "drops": [{"item": "turtle_shell", "chance": 0.9, "min": 1, "max": 1}],
+    "biome": ["coastal_harbor", "wheat_plain"], "behavior": "turtle"
+  },
+  "colossus_guardian": {
+    "name": "巨像守卫", "hp": 1200.0, "damage": 28.0, "defense": 10.0, "speed": 2.8,
+    "detect_range": 34.0, "fov_deg": 360.0, "hearing_range": 25.0,
+    "attack_range": 5.0, "attack_cooldown": 2.4, "telegraph": 1.0,
+    "exp": 500, "gold": 200, "scale": 4.2, "color": [0.58, 0.6, 0.58], "boss": true,
+    "drops": [{"item": "colossus_shard", "chance": 1.0, "min": 3, "max": 5}, {"item": "colossus_heart", "chance": 1.0, "min": 1, "max": 1}],
+    "biome": ["colossus_valley"], "behavior": "boss"
+  }
+}

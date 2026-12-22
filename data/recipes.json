@@ -1,0 +1,11 @@
+[
+  {"id": "healing_potion", "result": "healing_potion", "count": 1, "gold": 0, "ingredients": {"herb_red": 2, "wild_berry": 1}},
+  {"id": "stamina_potion", "result": "stamina_potion", "count": 1, "gold": 0, "ingredients": {"herb_blue": 1, "wild_berry": 1}},
+  {"id": "sword_shield", "result": "sword_shield", "count": 1, "gold": 20, "ingredients": {"iron_ore": 4, "wood": 2}},
+  {"id": "greatsword", "result": "greatsword", "count": 1, "gold": 30, "ingredients": {"iron_ore": 6, "slime_gel": 2}},
+  {"id": "spear", "result": "spear", "count": 1, "gold": 15, "ingredients": {"wood": 3, "iron_ore": 2}},
+  {"id": "iron_armor", "result": "iron_armor", "count": 1, "gold": 40, "ingredients": {"iron_ore": 8, "slime_gel": 2}},
+  {"id": "mythril_armor", "result": "mythril_armor", "count": 1, "gold": 120, "ingredients": {"mythril_ore": 6, "golem_core": 1}},
+  {"id": "traveler_ring", "result": "traveler_ring", "count": 1, "gold": 50, "ingredients": {"iron_ore": 3, "wolf_fang": 2}},
+  {"id": "wind_charm", "result": "wind_charm", "count": 1, "gold": 80, "ingredients": {"wind_feather": 3, "mythril_ore": 1}}
+]

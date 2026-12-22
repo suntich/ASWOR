@@ -74,7 +74,7 @@ var _cape_time: float = 0.0
 var _footstep_timer: float = 0.0
 
 @onready var _visual_root: Node3D = $VisualRoot
-@onready var _cape: MeshInstance3D = $VisualRoot/Cape
+@onready var _cape: Node3D = $VisualRoot/Rig/Cape
 @onready var _camera_rig: Node3D = $CameraRig
 @onready var _weapon_pivot: Node3D = $VisualRoot/WeaponPivot
 @onready var _weapon_visual: WeaponVisual = $VisualRoot/WeaponPivot/WeaponVisual
@@ -724,13 +724,9 @@ func add_exp(amount: int) -> void:
 		_emit_vitals()
 	EventBus.exp_changed.emit(level, exp, exp_next)
 
-func _animate_cape(delta: float) -> void:
-	if _cape == null:
-		return
-	var speed := Vector2(velocity.x, velocity.z).length()
-	_cape_time += delta * (2.5 + speed * 0.9)
-	var base_tilt := 0.14 + clampf(speed / sprint_speed, 0.0, 1.0) * 0.42
-	_cape.rotation.x = base_tilt + sin(_cape_time) * 0.08
+func _animate_cape(_delta: float) -> void:
+	# 披风与肢体动画由 PlayerModel 统一驱动
+	pass
 
 func _on_touch_move_changed(direction: Vector2) -> void:
 	_touch_move = direction

@@ -79,7 +79,7 @@
 - [x] 稳定性修复：触屏格挡持续 0.85s 可弹反、骑乘/滑翔/攀爬时玩家物理互斥、小史莱姆分裂缩放、出生点地形碰撞预加载、夜晚音乐与 Esc 设置键
 
 ### 进行中
-- [ ] M8 剩余：更多 LOD/遮挡剔除细化、真机性能测试与最终 Release APK 验收
+- [ ] M8 剩余：真机性能测试与最终 Release APK 验收（自动 Debug APK 构建已通过）
 
 ### 待办（Roadmap）
 - [ ] 使用真机测试 30fps 稳定性并调优
@@ -96,6 +96,9 @@
 3. 按 `F5` 运行主场景 `scenes/main.tscn`。
 
 ### 2. Android 构建方式
+> 工作流 `.github/workflows/build-android.yml` 会在推送到 `main` 时自动构建 Debug APK，并在 Actions 页面产出 `ASWOR-debug-apk` 工件（约 47MB，armeabi-v7a + arm64-v8a）。
+
+
 #### 自动构建（推荐）
 每次推送代码到 `main` 或工作分支时，GitHub Actions（`.github/workflows/build-android.yml`）会自动下载 Godot 4.3 与导出模板，生成并上传 `ASWOR-debug-apk` Artifact。
 

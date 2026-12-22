@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/player/player_controller.gd" id="1_player"]
 [ext_resource type="Script" path="res://scripts/player/camera_rig.gd" id="2_cam"]
+[ext_resource type="Script" path="res://scripts/player/weapon_visual.gd" id="3_weapon"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
 radius = 0.42
@@ -68,10 +69,11 @@ transform = Transform3D(1, 0, 0, 0, 0.980067, -0.198669, 0, 0.198669, 0.980067, 
 material_override = SubResource("Mat_cape")
 mesh = SubResource("BoxMesh_cape")
 
-[node name="Sword" type="MeshInstance3D" parent="VisualRoot"]
-transform = Transform3D(0.939693, 0.34202, 0, -0.34202, 0.939693, 0, 0, 0, 1, 0.18, 1.06, 0.34)
-material_override = SubResource("Mat_sword")
-mesh = SubResource("BoxMesh_sword")
+[node name="WeaponPivot" type="Node3D" parent="VisualRoot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.42, 1.05, -0.18)
+
+[node name="WeaponVisual" type="Node3D" parent="VisualRoot/WeaponPivot"]
+script = ExtResource("3_weapon")
 
 [node name="CameraRig" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, 0)

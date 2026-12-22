@@ -1,6 +1,6 @@
 extends Node3D
-## 主世界控制器（M1 版本）
-## 负责将玩家放置在起始石板小路地面上，并播放首次进入的电影化开场镜头。
+## 主世界控制器（M3 战斗版）
+## 负责玩家出生、电影化开场镜头、怪物刷新、战斗统计、营火存档点、死亡复活。
 
 @onready var _terrain: TerrainGenerator = $Terrain
 @onready var _player: PlayerController = $Player
@@ -10,13 +10,21 @@ extends Node3D
 var _intro_active: bool = true
 var _intro_elapsed: float = 0.0
 const INTRO_DURATION := 4.0
+var _kill_counts: Dictionary = {}
+var _spawners: Array = []
+var _respawn_point: Vector3 = Vector3(0.0, 4.0, 12.0)
+var _combat_music_timer: float = 0.0
+var _autosave_timer: float = 0.0
+var _combat_active: bool = false
 
 func _ready() -> void:
+	add_to_group("main_world")
 	# 将玩家稳稳放置在起始石板小路上
 	var spawn_x := 0.0
 	var spawn_z := 12.0
 	var spawn_y := _terrain.sample_height(spawn_x, spawn_z) + 0.6 if _terrain else 2.0
 	_player.global_position = Vector3(spawn_x, spawn_y, spawn_z)
+	_respawn_point = Vector3(spawn_x, spawn_y, spawn_z)
 
 	# 启动电影化开场镜头：从天空俯瞰缓缓降落至玩家身后
 	_player.input_enabled = false
@@ -24,9 +32,69 @@ func _ready() -> void:
 	_intro_camera.global_position = Vector3(spawn_x + 4.0, spawn_y + 34.0, spawn_z + 28.0)
 	_intro_camera.look_at(Vector3(10.0, spawn_y + 18.0, -180.0), Vector3.UP)
 
+	EventBus.player_died.connect(_on_player_died)
+	EventBus.enemy_killed.connect(_on_enemy_killed)
+	EventBus.enemy_telegraph.connect(_on_enemy_telegraph)
+	EventBus.landmark_discovered.connect(_on_landmark_discovered)
+	_setup_spawners()
+	# 延迟一帧让玩家加入分组
+	_player.add_to_group("player")
+	call_deferred("_load_or_new_game")
+
+func _setup_spawners() -> void:
+	# 起始金色麦田：史莱姆
+	var s1 := EnemySpawner.new()
+	s1.name = "Spawner_WheatPlain"
+	s1.position = Vector3(8.0, _terrain.sample_height(8.0, -18.0) if _terrain else 0.0, -18.0)
+	s1.monster_types = ["slime", "slime", "fire_slime"]
+	s1.max_alive = 5
+	s1.spawn_interval = 7.0
+	s1.spawn_radius = 14.0
+	add_child(s1)
+	_spawners.append(s1)
+
+	var s2 := EnemySpawner.new()
+	s2.name = "Spawner_FlowerHills"
+	s2.position = Vector3(-34.0, _terrain.sample_height(-34.0, -48.0) if _terrain else 0.0, -48.0)
+	s2.monster_types = ["poison_slime", "ice_slime", "slime"]
+	s2.max_alive = 4
+	s2.spawn_interval = 9.0
+	s2.spawn_radius = 12.0
+	add_child(s2)
+	_spawners.append(s2)
+
+	# 一个史莱姆保证开局即可遇到
+	var starter := EnemySpawner.new()
+	starter.name = "Spawner_Starter"
+	starter.position = Vector3(3.0, _terrain.sample_height(3.0, -8.0) if _terrain else 0.0, -8.0)
+	starter.monster_types = ["slime"]
+	starter.max_alive = 2
+	starter.spawn_interval = 20.0
+	starter.spawn_radius = 3.0
+	add_child(starter)
+	_spawners.append(starter)
+
+func _load_or_new_game() -> void:
+	if SaveManager.has_save():
+		var data := SaveManager.load_game()
+		if data.has("player_pos"):
+			var arr: Array = data["player_pos"]
+			if arr.size() >= 3:
+				_player.global_position = Vector3(arr[0], arr[1], arr[2])
+		if data.has("last_campfire"):
+			var cf: Array = data["last_campfire"]
+			if cf.size() >= 3:
+				_respawn_point = Vector3(cf[0], cf[1], cf[2])
+		SaveManager.apply_to_game(data)
+
 func _process(delta: float) -> void:
 	if _grass_field and _grass_field.has_method("update_player_position"):
 		_grass_field.update_player_position(_player.global_position)
+	_update_combat_state(delta)
+	_autosave_timer += delta
+	if _autosave_timer > 30.0:
+		_autosave_timer = 0.0
+		_save_game(false)
 	if not _intro_active:
 		return
 	_intro_elapsed += delta
@@ -55,3 +123,74 @@ func _finish_intro() -> void:
 			pcam.current = true
 	_player.input_enabled = true
 	EventBus.intro_cinematic_finished.emit()
+
+func _update_combat_state(delta: float) -> void:
+	_combat_music_timer -= delta
+	var near_enemy := false
+	for enemy in get_tree().get_nodes_in_group("enemies"):
+		if not is_instance_valid(enemy):
+			continue
+		if (enemy as Node3D).global_position.distance_to(_player.global_position) < 16.0:
+			near_enemy = true
+			break
+	if near_enemy:
+		_combat_music_timer = 6.0
+	var should_combat := _combat_music_timer > 0.0
+	if should_combat != _combat_active:
+		_combat_active = should_combat
+		AudioManager.set_music_state("combat" if should_combat else "explore")
+
+func _on_player_died() -> void:
+	AudioManager.set_music_state("explore")
+	# 死亡后在最近营火复活，不惩罚过重（仅扣除少量金币）
+	await get_tree().create_timer(1.6).timeout
+	if InventoryManager.gold > 0:
+		InventoryManager.spend_gold(int(InventoryManager.gold * 0.1))
+	_player.revive(_respawn_point + Vector3.UP * 0.5)
+	EventBus.notify.emit("在营火旁醒来")
+	_save_game(false)
+
+func _on_enemy_killed(_enemy: Node, info: Dictionary) -> void:
+	var mid := str(info.get("monster_id", "unknown"))
+	_kill_counts[mid] = int(_kill_counts.get(mid, 0)) + 1
+	SaveManager.current_data["kill_counts"] = _kill_counts
+	EventBus.set_meta("kill_counts", _kill_counts)
+
+func _on_enemy_telegraph(_enemy: Node, _duration: float) -> void:
+	pass
+
+func _on_landmark_discovered(landmark_id: String, landmark_name: String) -> void:
+	EventBus.notify.emit("发现地标：" + landmark_name)
+	var discovered: Array = SaveManager.current_data.get("discovered_landmarks", [])
+	if not discovered.has(landmark_id):
+		discovered.append(landmark_id)
+		SaveManager.current_data["discovered_landmarks"] = discovered
+
+func set_respawn_point(pos: Vector3) -> void:
+	_respawn_point = pos
+	SaveManager.current_data["last_campfire"] = [pos.x, pos.y, pos.z]
+
+func _save_game(manual: bool) -> void:
+	var data := {
+		"player_pos": [_player.global_position.x, _player.global_position.y, _player.global_position.z],
+		"player_yaw": _player._visual_root.rotation.y,
+		"hp": _player.hp,
+		"max_hp": _player.max_hp,
+		"level": _player.level,
+		"exp": _player.exp,
+		"exp_next": _player.exp_next,
+		"bonus_hp": _player.bonus_hp,
+		"bonus_stamina": _player.bonus_stamina,
+		"bonus_attack": _player.bonus_attack,
+		"bonus_defense": _player.bonus_defense,
+		"kill_counts": _kill_counts,
+		"inventory": InventoryManager.to_save_dict(),
+	}
+	var ok := SaveManager.save_game(data)
+	if manual:
+		EventBus.notify.emit("已手动存档" if ok else "存档失败")
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo:
+		if event.physical_keycode == KEY_F5:
+			_save_game(true)

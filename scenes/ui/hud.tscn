@@ -161,8 +161,44 @@ offset_right = 44.0
 offset_bottom = 116.0
 text = "交互"
 
+[node name="HeavyBtn" type="Button" parent="ControlsRoot/ActionButtons"]
+layout_mode = 0
+offset_left = -74.0
+offset_top = 150.0
+offset_right = -6.0
+offset_bottom = 214.0
+text = "重击"
+
+[node name="BlockBtn" type="Button" parent="ControlsRoot/ActionButtons"]
+layout_mode = 0
+offset_left = -16.0
+offset_top = 124.0
+offset_right = 44.0
+offset_bottom = 180.0
+text = "格挡"
+
+[node name="AimBtn" type="Button" parent="ControlsRoot/ActionButtons"]
+layout_mode = 0
+offset_left = 70.0
+offset_top = -54.0
+offset_right = 138.0
+offset_bottom = 10.0
+text = "瞄准"
+
+[node name="LockBtn" type="Button" parent="ControlsRoot/ActionButtons"]
+layout_mode = 0
+offset_left = 148.0
+offset_top = 82.0
+offset_right = 216.0
+offset_bottom = 146.0
+text = "锁定"
+
 [connection signal="pressed" from="ControlsRoot/ActionButtons/AttackBtn" to="." method="_on_attack_pressed"]
 [connection signal="pressed" from="ControlsRoot/ActionButtons/JumpBtn" to="." method="_on_jump_pressed"]
 [connection signal="pressed" from="ControlsRoot/ActionButtons/DodgeBtn" to="." method="_on_dodge_pressed"]
 [connection signal="pressed" from="ControlsRoot/ActionButtons/SkillBtn" to="." method="_on_skill_pressed"]
 [connection signal="pressed" from="ControlsRoot/ActionButtons/InteractBtn" to="." method="_on_interact_pressed"]
+[connection signal="pressed" from="ControlsRoot/ActionButtons/HeavyBtn" to="." method="_on_heavy_pressed"]
+[connection signal="pressed" from="ControlsRoot/ActionButtons/BlockBtn" to="." method="_on_block_pressed"]
+[connection signal="pressed" from="ControlsRoot/ActionButtons/AimBtn" to="." method="_on_aim_pressed"]
+[connection signal="pressed" from="ControlsRoot/ActionButtons/LockBtn" to="." method="_on_lock_pressed"]

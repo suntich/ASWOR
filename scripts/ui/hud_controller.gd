@@ -54,3 +54,19 @@ func _on_interact_pressed() -> void:
 
 func _on_skill_pressed() -> void:
 	EventBus.player_action_requested.emit("skill")
+
+func _on_heavy_pressed() -> void:
+	EventBus.player_action_requested.emit("heavy")
+
+func _on_block_pressed() -> void:
+	EventBus.player_action_requested.emit("block")
+
+func _on_aim_pressed() -> void:
+	EventBus.player_action_requested.emit("aim")
+
+func _on_lock_pressed() -> void:
+	var player := get_tree().get_first_node_in_group("player")
+	if player and is_instance_valid(player):
+		var rig := player.get_node_or_null("CameraRig")
+		if rig and rig.has_method("toggle_lock_on"):
+			rig.toggle_lock_on()

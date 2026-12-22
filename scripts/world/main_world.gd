@@ -135,7 +135,12 @@ func _update_combat_state(delta: float) -> void:
 	var should_combat := _combat_music_timer > 0.0
 	if should_combat != _combat_active:
 		_combat_active = should_combat
-		AudioManager.set_music_state("combat" if should_combat else "explore")
+		if should_combat:
+			AudioManager.set_music_state("combat")
+		else:
+			var weather := get_tree().get_first_node_in_group("weather_system")
+			var night: bool = weather.is_night() if weather and weather.has_method("is_night") else false
+			AudioManager.set_music_state("night" if night else "explore")
 
 var _current_region: String = ""
 var _region_timer: float = 0.0

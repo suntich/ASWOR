@@ -66,7 +66,7 @@ func _unhandled_input(event: InputEvent) -> void:
 				toggle_ride()
 			KEY_G:
 				toggle_glide()
-			KEY_E:
+			KEY_X:
 				try_climb()
 
 func _on_action(action_name: String) -> void:
@@ -108,6 +108,8 @@ func summon_horse() -> void:
 	horse.rotation.y = _player._visual_root.rotation.y
 	is_riding = true
 	_player.input_enabled = false
+	_player.set_physics_process(false)
+	_player.velocity = Vector3.ZERO
 	_horse_speed = 0.0
 	var rig := _player.get_node_or_null("CameraRig")
 	if rig and rig.has_method("set_camera_distance"):
@@ -120,6 +122,9 @@ func dismount() -> void:
 		return
 	is_riding = false
 	_player.input_enabled = true
+	_player.set_physics_process(true)
+	_player.current_state = PlayerController.State.IDLE
+	_player.velocity = Vector3.ZERO
 	_player.global_position = horse.global_position + Vector3(1.6, 0.2, 0.0)
 	var rig := _player.get_node_or_null("CameraRig")
 	if rig and rig.has_method("set_camera_distance"):
@@ -225,8 +230,10 @@ func _physics_process(delta: float) -> void:
 	if _player.current_state == PlayerController.State.DEAD:
 		if is_riding:
 			dismount()
-		_set_gliding(false)
-		is_climbing = false
+		if is_gliding:
+			_set_gliding(false)
+		if is_climbing:
+			_stop_climbing()
 		return
 	if is_riding:
 		_process_riding(delta)
@@ -302,13 +309,20 @@ func _set_gliding(active: bool) -> void:
 	if active:
 		_glide_vel = _player.velocity
 		_glide_vel.y = maxf(_glide_vel.y, -2.0)
+		_player.set_physics_process(false)
 		EventBus.notify.emit("滑翔中：W/S 控制俯冲与爬升，A/D 转向")
 		AudioManager.play_sfx("glide_open")
 		EventBus.set_meta("gliding", true)
 	else:
+		_player.set_physics_process(true)
+		_player.current_state = PlayerController.State.IDLE
+		_player.velocity = _glide_vel
 		EventBus.set_meta("gliding", false)
 
 func _process_gliding(delta: float) -> void:
+	if _player.current_state == PlayerController.State.DEAD:
+		_set_gliding(false)
+		return
 	if _player.is_on_floor():
 		_set_gliding(false)
 		return
@@ -335,10 +349,17 @@ func _process_gliding(delta: float) -> void:
 
 # ---------------- 攀爬 ----------------
 
+func _stop_climbing() -> void:
+	if not is_climbing:
+		return
+	is_climbing = false
+	_player.set_physics_process(true)
+	_player.current_state = PlayerController.State.IDLE
+	_player.velocity = Vector3.ZERO
+
 func try_climb() -> void:
 	if is_climbing:
-		is_climbing = false
-		_player.velocity = Vector3.ZERO
+		_stop_climbing()
 		return
 	if _player.is_on_floor():
 		EventBus.notify.emit("靠近岩壁或塔楼按攀爬")
@@ -362,6 +383,7 @@ func _try_climb_auto() -> void:
 				_climb_normal = normal
 				_climb_wall_pos = res["position"]
 				_player.velocity = Vector3.ZERO
+				_player.set_physics_process(false)
 				EventBus.notify.emit("攀爬中：W/S 上下移动，Space 松手")
 				return
 
@@ -374,7 +396,7 @@ func _process_climbing(delta: float) -> void:
 	var query := PhysicsRayQueryParameters3D.create(_player.global_position + Vector3.UP * 1.0, _player.global_position + Vector3.UP * 1.0 - _climb_normal * 1.4, 1)
 	var res := space.intersect_ray(query)
 	if res.is_empty():
-		is_climbing = false
+		_stop_climbing()
 		_player.velocity = _climb_normal * 2.0
 		return
 	_climb_wall_pos = res["position"]
@@ -385,14 +407,14 @@ func _process_climbing(delta: float) -> void:
 	var side := _climb_normal.cross(Vector3.UP).normalized()
 	climb_dir += side * input_vec.x
 	if Input.is_action_just_pressed("jump"):
-		is_climbing = false
+		_stop_climbing()
 		_player.velocity = _climb_normal * 4.0 + Vector3.UP * 5.0
 		return
 	# 体力消耗
 	_player.stamina = maxf(0.0, _player.stamina - _climb_stamina_cost * delta)
 	EventBus.player_stamina_changed.emit(_player.stamina, _player.get_max_stamina())
 	if _player.stamina <= 0.0:
-		is_climbing = false
+		_stop_climbing()
 		EventBus.notify.emit("体力耗尽，松手了！")
 		return
 	_player.velocity = climb_dir * 3.2
@@ -404,4 +426,4 @@ func _process_climbing(delta: float) -> void:
 	var face_yaw := atan2(_climb_normal.x, _climb_normal.z)
 	_player._visual_root.rotation.y = lerp_angle(_player._visual_root.rotation.y, face_yaw, 8.0 * delta)
 	if _player.is_on_floor() and input_vec.y > 0.1:
-		is_climbing = false
+		_stop_climbing()

@@ -26,6 +26,13 @@ func _ready() -> void:
 	add_to_group("terrain")
 	_init_noise()
 	_build_all_chunks()
+	# 立即为出生点附近建立碰撞，避免开局下坠穿透
+	var spawn_key := Vector2i(int(floor((0.0 + HALF_WORLD) / CHUNK_SIZE)), int(floor((12.0 + HALF_WORLD) / CHUNK_SIZE)))
+	for dz in range(-1, 2):
+		for dx in range(-1, 2):
+			var key := Vector2i(spawn_key.x + dx, spawn_key.y + dz)
+			if _chunk_data.has(key):
+				_ensure_collision(key)
 
 func _init_noise() -> void:
 	_noise = FastNoiseLite.new()

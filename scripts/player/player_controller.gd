@@ -47,6 +47,7 @@ var _dodge_dir: Vector3 = Vector3.FORWARD
 var _dodge_can_trigger_slowmo: bool = false
 var _hit_timer: float = 0.0
 var _block_timer: float = 0.0
+var _touch_block_hold: float = 0.0
 var _poison_timer: float = 0.0
 var _poison_dps: float = 0.0
 var _slow_timer: float = 0.0
@@ -462,21 +463,23 @@ func _reset_weapon_pose() -> void:
 
 # ---------------- 格挡与弹反 ----------------
 
-func _do_block_start() -> void:
+func _do_block_start(touch_mode: bool = false) -> void:
 	current_state = State.BLOCK
 	_block_timer = 0.0
+	_touch_block_hold = 0.85 if touch_mode else 0.0
 	velocity.x = 0.0
 	velocity.z = 0.0
 	AudioManager.play_sfx("block", global_position)
 
 func _process_block(delta: float) -> void:
 	_block_timer += delta
+	_touch_block_hold = maxf(0.0, _touch_block_hold - delta)
 	velocity.x = move_toward(velocity.x, 0.0, 20.0 * delta)
 	velocity.z = move_toward(velocity.z, 0.0, 20.0 * delta)
 	if not is_on_floor():
 		velocity.y -= _gravity * delta
 	move_and_slide()
-	if not Input.is_action_pressed("block") or _block_timer > 1.5:
+	if (not Input.is_action_pressed("block") and _touch_block_hold <= 0.0) or _block_timer > 1.5:
 		current_state = State.IDLE
 
 # ---------------- 瞄准与射箭 ----------------
@@ -648,6 +651,8 @@ func _apply_damage(amount: float, show_feedback: bool, status: String) -> void:
 		EventBus.player_damaged.emit(amount)
 		EventBus.camera_shake_requested.emit(0.25)
 		AudioManager.play_sfx("player_hit", global_position)
+		if SettingsManager.vibration_enabled and OS.has_feature("mobile"):
+			Input.vibrate_handheld(60)
 	if hp <= 0.0:
 		_die()
 
@@ -753,7 +758,7 @@ func _on_action_requested(action_name: String) -> void:
 				_release_heavy()
 		"block":
 			if _weapon_stat("block", false) and current_state in [State.IDLE, State.MOVE]:
-				_do_block_start()
+				_do_block_start(true)
 				_block_timer = 0.0
 		"aim":
 			if _weapon_stat("ranged", false) and current_state in [State.IDLE, State.MOVE]:

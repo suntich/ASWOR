@@ -265,6 +265,11 @@ func _on_power_save_toggled(v: bool) -> void:
 	SettingsManager.apply_settings()
 	_apply_quality_extras()
 
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_ESCAPE:
+		toggle()
+		get_viewport().set_input_as_handled()
+
 func _on_action(action_name: String) -> void:
 	if action_name == "settings":
 		toggle()

@@ -255,6 +255,8 @@ func _on_death_extra() -> void:
 			child.max_hp = max_hp * hp_ratio * child_scale
 			child.hp = child.max_hp
 			child._is_split_child = true
+			child.scale = Vector3.ONE * child_scale * _base_scale
+			child.hit_radius = maxf(0.35, child.hit_radius * child_scale)
 			child.velocity = Vector3(cos(angle), 2.5, sin(angle)) * 3.0
 			child._set_state(AIState.CHASE)
 			child._aggro_timer = 8.0

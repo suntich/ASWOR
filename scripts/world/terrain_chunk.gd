@@ -6,7 +6,7 @@ extends MeshInstance3D
 const WORLD_SIZE: float = 2048.0
 const HALF_WORLD: float = 1024.0
 const CHUNK_SIZE: float = 128.0
-const CHUNK_SUBDIV: int = 16
+const CHUNK_SUBDIV: int = 24
 
 @export var terrain_size: float = 2048.0
 @export var height_scale: float = 22.0
@@ -38,8 +38,8 @@ func _init_noise() -> void:
 	_noise = FastNoiseLite.new()
 	_noise.seed = 20261221
 	_noise.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
-	_noise.frequency = 0.0032
-	_noise.fractal_octaves = 4
+	_noise.frequency = 0.0045
+	_noise.fractal_octaves = 5
 
 	_detail_noise = FastNoiseLite.new()
 	_detail_noise.seed = 77123
@@ -58,13 +58,13 @@ func sample_height(x: float, z: float) -> float:
 		_init_noise()
 	# 基础起伏
 	var n := _noise.get_noise_2d(x, z) * height_scale
-	var detail := _detail_noise.get_noise_2d(x, z) * 1.4
+	var detail := _detail_noise.get_noise_2d(x, z) * 2.6
 	var h := n + detail
 
 	# 起始金色麦田草原（中心 0, -20 附近）平缓
 	var start_dist := Vector2(x - 0.0, z + 20.0).length()
 	var start_flat := 1.0 - smoothstep(70.0, 220.0, start_dist)
-	h = lerpf(h, h * 0.35 + 1.5, start_flat)
+	h = lerpf(h, h * 0.55 + 2.5, start_flat)
 
 	# 蜿蜒石板小路（沿 z 轴延伸）
 	var path_x := sin(z * 0.011) * 16.0 + sin(z * 0.023) * 7.0

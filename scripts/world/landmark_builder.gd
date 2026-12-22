@@ -17,7 +17,6 @@ func _ready() -> void:
 	_init_materials()
 	if terrain_path != NodePath():
 		_terrain = get_node_or_null(terrain_path) as TerrainGenerator
-	_build_castle_landmark(Vector2(18.0, -205.0))
 	_build_cottage(Vector2(-24.0, -34.0), 0.35)
 	_build_cottage(Vector2(28.0, -52.0), -0.45)
 	_build_cottage(Vector2(-16.0, -96.0), 0.2)
@@ -25,7 +24,6 @@ func _ready() -> void:
 	_build_windmill(Vector2(54.0, -108.0), -0.3)
 	_build_windmill(Vector2(-70.0, -124.0), 0.8)
 	_build_aqueduct_bridge(Vector2(-56.0, -172.0))
-	_build_colossus_cliff(Vector2(-150.0, -145.0))
 	_build_path_fences()
 	_build_stylized_trees()
 

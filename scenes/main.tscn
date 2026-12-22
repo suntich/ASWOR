@@ -12,6 +12,13 @@
 [ext_resource type="Script" path="res://scripts/world/ambient_life.gd" id="10_ambient"]
 [ext_resource type="Script" path="res://scripts/world/flower_field.gd" id="11_flowers"]
 [ext_resource type="Shader" path="res://shaders/post_atmosphere.gdshader" id="12_post_fx"]
+[ext_resource type="Script" path="res://scripts/ui/backpack_ui.gd" id="13_backpack"]
+[ext_resource type="Script" path="res://scripts/ui/death_screen.gd" id="14_death"]
+[ext_resource type="Script" path="res://scripts/world/biome_landmarks.gd" id="15_biome_landmarks"]
+[ext_resource type="Script" path="res://scripts/world/water.gd" id="16_water"]
+[ext_resource type="Script" path="res://scripts/ui/map_ui.gd" id="17_map"]
+[ext_resource type="Script" path="res://scripts/world/weather_system.gd" id="18_weather"]
+[ext_resource type="Script" path="res://scripts/world/player_extra_movement.gd" id="19_extra_move"]
 
 [sub_resource type="ShaderMaterial" id="Mat_sky"]
 shader = ExtResource("2_sky_shader")
@@ -57,10 +64,10 @@ shader = ExtResource("12_post_fx")
 [node name="Main" type="Node3D"]
 script = ExtResource("1_main")
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." groups=["world_env"]]
 environment = SubResource("Env_main")
 
-[node name="SunLight" type="DirectionalLight3D" parent="."]
+[node name="SunLight" type="DirectionalLight3D" parent="." groups=["sun_light"]]
 transform = Transform3D(0.819152, -0.355271, 0.451096, 0, 0.785857, 0.618408, -0.573576, -0.506571, 0.643736, 0, 80, 0)
 light_color = Color(1, 0.886, 0.69, 1)
 light_energy = 1.05
@@ -102,8 +109,20 @@ grow_vertical = 2
 mouse_filter = 2
 material = SubResource("Mat_post_fx")
 
+[node name="BiomeLandmarks" type="Node3D" parent="."]
+script = ExtResource("15_biome_landmarks")
+
+[node name="WaterSurface" type="MeshInstance3D" parent="."]
+script = ExtResource("16_water")
+
+[node name="WeatherSystem" type="Node3D" parent="."]
+script = ExtResource("18_weather")
+
 [node name="Player" parent="." instance=ExtResource("6_player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 12)
+
+[node name="ExtraMovement" type="Node" parent="Player"]
+script = ExtResource("19_extra_move")
 
 [node name="IntroCamera" type="Camera3D" parent="."]
 current = true
@@ -111,3 +130,12 @@ fov = 62.0
 far = 1200.0
 
 [node name="HUD" parent="." instance=ExtResource("7_hud")]
+
+[node name="BackpackUI" type="CanvasLayer" parent="."]
+script = ExtResource("13_backpack")
+
+[node name="DeathScreen" type="CanvasLayer" parent="."]
+script = ExtResource("14_death")
+
+[node name="MapUI" type="CanvasLayer" parent="."]
+script = ExtResource("17_map")

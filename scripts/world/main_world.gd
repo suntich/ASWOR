@@ -36,40 +36,36 @@ func _ready() -> void:
 	EventBus.enemy_killed.connect(_on_enemy_killed)
 	EventBus.enemy_telegraph.connect(_on_enemy_telegraph)
 	EventBus.landmark_discovered.connect(_on_landmark_discovered)
-	_setup_spawners()
-	# 延迟一帧让玩家加入分组
+	# 延迟一帧让玩家加入分组并初始化世界
 	_player.add_to_group("player")
-	call_deferred("_load_or_new_game")
+	_deferred_start.call_deferred()
+
+func _deferred_start() -> void:
+	await get_tree().process_frame
+	_setup_spawners()
+	_load_or_new_game()
 
 func _setup_spawners() -> void:
-	# 起始金色麦田：史莱姆
-	var s1 := EnemySpawner.new()
-	s1.name = "Spawner_WheatPlain"
-	s1.position = Vector3(8.0, _terrain.sample_height(8.0, -18.0) if _terrain else 0.0, -18.0)
-	s1.monster_types = ["slime", "slime", "fire_slime"]
-	s1.max_alive = 5
-	s1.spawn_interval = 7.0
-	s1.spawn_radius = 14.0
-	add_child(s1)
-	_spawners.append(s1)
-
-	var s2 := EnemySpawner.new()
-	s2.name = "Spawner_FlowerHills"
-	s2.position = Vector3(-34.0, _terrain.sample_height(-34.0, -48.0) if _terrain else 0.0, -48.0)
-	s2.monster_types = ["poison_slime", "ice_slime", "slime"]
-	s2.max_alive = 4
-	s2.spawn_interval = 9.0
-	s2.spawn_radius = 12.0
-	add_child(s2)
-	_spawners.append(s2)
-
-	# 一个史莱姆保证开局即可遇到
+	# 群系刷怪配置器：按六大群系刷新怪物、精英与首领
+	var biome_spawner := BiomeSpawner.new()
+	biome_spawner.name = "BiomeSpawner"
+	add_child(biome_spawner)
+	var biomes := [
+		{"id": "wheat_plain", "center": Vector3(0.0, 0.0, -20.0), "radius": 220.0},
+		{"id": "flower_hills", "center": Vector3(-320.0, 0.0, -220.0), "radius": 200.0},
+		{"id": "colossus_valley", "center": Vector3(360.0, 0.0, -320.0), "radius": 240.0},
+		{"id": "cloud_highland", "center": Vector3(-520.0, 0.0, -620.0), "radius": 220.0},
+		{"id": "coastal_harbor", "center": Vector3(640.0, 0.0, 420.0), "radius": 260.0},
+		{"id": "ancient_ruins", "center": Vector3(-380.0, 0.0, 380.0), "radius": 200.0},
+	]
+	biome_spawner.setup(biomes)
+	# 开局保证玩家附近有一只史莱姆
 	var starter := EnemySpawner.new()
 	starter.name = "Spawner_Starter"
 	starter.position = Vector3(3.0, _terrain.sample_height(3.0, -8.0) if _terrain else 0.0, -8.0)
 	starter.monster_types = ["slime"]
 	starter.max_alive = 2
-	starter.spawn_interval = 20.0
+	starter.spawn_interval = 25.0
 	starter.spawn_radius = 3.0
 	add_child(starter)
 	_spawners.append(starter)
@@ -91,6 +87,7 @@ func _process(delta: float) -> void:
 	if _grass_field and _grass_field.has_method("update_player_position"):
 		_grass_field.update_player_position(_player.global_position)
 	_update_combat_state(delta)
+	_update_region_and_exploration(delta)
 	_autosave_timer += delta
 	if _autosave_timer > 30.0:
 		_autosave_timer = 0.0
@@ -139,6 +136,34 @@ func _update_combat_state(delta: float) -> void:
 	if should_combat != _combat_active:
 		_combat_active = should_combat
 		AudioManager.set_music_state("combat" if should_combat else "explore")
+
+var _current_region: String = ""
+var _region_timer: float = 0.0
+
+func _update_region_and_exploration(delta: float) -> void:
+	_region_timer -= delta
+	if _region_timer > 0.0 or _terrain == null:
+		return
+	_region_timer = 1.0
+	var pos := _player.global_position
+	var biome := _terrain.get_biome_at(pos.x, pos.z)
+	if biome != _current_region:
+		_current_region = biome
+		EventBus.region_entered.emit(biome, _region_display_name(biome))
+		EventBus.notify.emit("进入区域：" + _region_display_name(biome))
+	var map_ui := get_tree().root.find_child("MapUI", true, false)
+	if map_ui and map_ui.has_method("get_exploration_percent"):
+		AchievementManager.notify_exploration(map_ui.get_exploration_percent())
+
+func _region_display_name(biome: String) -> String:
+	match biome:
+		"wheat_plain": return "金色麦田草原"
+		"flower_hills": return "野花丘陵"
+		"colossus_valley": return "巨像山谷"
+		"cloud_highland": return "云海高地"
+		"coastal_harbor": return "滨海港湾"
+		"ancient_ruins": return "古城废墟"
+	return "未知荒野"
 
 func _on_player_died() -> void:
 	AudioManager.set_music_state("explore")

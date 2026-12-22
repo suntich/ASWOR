@@ -9,6 +9,15 @@ func _ready() -> void:
 	EventBus.loot_dropped.connect(_on_loot_dropped)
 
 func _on_enemy_killed(enemy: Node, info: Dictionary) -> void:
+	# 更新怪物图鉴与击杀统计
+	var mid := str(info.get("monster_id", ""))
+	if mid != "":
+		var bestiary: Dictionary = SaveManager.current_data.get("bestiary", {})
+		bestiary[mid] = true
+		SaveManager.current_data["bestiary"] = bestiary
+		var ach := get_node_or_null("/root/AchievementManager")
+		if ach and ach.has_method("notify_kill"):
+			ach.notify_kill(mid)
 	var player := get_tree().get_first_node_in_group("player")
 	if player != null and is_instance_valid(player):
 		if player.has_method("add_exp"):

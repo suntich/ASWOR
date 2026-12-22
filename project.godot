@@ -27,6 +27,7 @@ TimeFx="*res://scripts/autoload/time_fx.gd"
 InputSetup="*res://scripts/autoload/input_setup.gd"
 InventoryManager="*res://scripts/systems/inventory_manager.gd"
 LootManager="*res://scripts/systems/loot_manager.gd"
+AchievementManager="*res://scripts/systems/achievement_manager.gd"
 
 [display]
 

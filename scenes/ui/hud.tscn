@@ -63,6 +63,13 @@ theme_override_styles/fill = SubResource("Style_stamina_fill")
 value = 100.0
 show_percentage = false
 
+[node name="BagBtn" type="Button" parent="."]
+offset_left = 20.0
+offset_top = 88.0
+offset_right = 88.0
+offset_bottom = 140.0
+text = "背包"
+
 [node name="MinimapFrame" type="Panel" parent="."]
 anchors_preset = 1
 anchor_left = 1.0
@@ -193,6 +200,7 @@ offset_right = 216.0
 offset_bottom = 146.0
 text = "锁定"
 
+[connection signal="pressed" from="BagBtn" to="." method="_on_bag_pressed"]
 [connection signal="pressed" from="ControlsRoot/ActionButtons/AttackBtn" to="." method="_on_attack_pressed"]
 [connection signal="pressed" from="ControlsRoot/ActionButtons/JumpBtn" to="." method="_on_jump_pressed"]
 [connection signal="pressed" from="ControlsRoot/ActionButtons/DodgeBtn" to="." method="_on_dodge_pressed"]

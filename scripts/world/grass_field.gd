@@ -3,8 +3,8 @@ extends MultiMeshInstance3D
 ## 使用交叉三片细长尖头草簇网格（6 个三角形/簇），提升麦田丰满度并支持角色压弯交互。
 
 @export var terrain_path: NodePath
-@export var grass_count: int = 3500
-@export var field_radius: float = 42.0
+@export var grass_count: int = 6000
+@export var field_radius: float = 70.0
 @export var grass_shader: Shader
 
 var _grass_material: ShaderMaterial
@@ -66,7 +66,7 @@ func _build_grass(terrain: TerrainGenerator) -> void:
 		var z := rng.randf_range(-field_radius * 1.35, field_radius * 0.65)
 
 		# 避开蜿蜒石板小路
-		var path_x := sin(z * 0.032) * 14.0 + sin(z * 0.014) * 8.0
+		var path_x := sin(z * 0.011) * 16.0 + sin(z * 0.023) * 7.0
 		if absf(x - path_x) < 3.2:
 			continue
 

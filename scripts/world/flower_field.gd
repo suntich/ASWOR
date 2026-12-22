@@ -3,7 +3,7 @@ extends Node3D
 ## 在金色麦田与绿色丘陵上点缀红色罂粟、白色雏菊、蓝色小花。
 
 @export var terrain_path: NodePath
-@export var field_radius: float = 72.0
+@export var field_radius: float = 90.0
 
 func _ready() -> void:
 	var terrain := get_node_or_null(terrain_path) as TerrainGenerator
@@ -44,7 +44,7 @@ func _spawn_flower_layer(layer_name: String, color: Color, count: int, seed_val:
 		var z := rng.randf_range(-field_radius * 1.25, field_radius * 0.45)
 
 		# 避开石板小路中心
-		var path_x := sin(z * 0.032) * 14.0 + sin(z * 0.014) * 8.0
+		var path_x := sin(z * 0.011) * 16.0 + sin(z * 0.023) * 7.0
 		if absf(x - path_x) < 3.0:
 			continue
 

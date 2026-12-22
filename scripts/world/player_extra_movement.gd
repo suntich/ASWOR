@@ -82,6 +82,13 @@ func _on_action(action_name: String) -> void:
 		"climb":
 			try_climb()
 
+# 统一读取键盘/手柄/触屏摇杆移动输入
+func _read_move_input() -> Vector2:
+	var input_vec := Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
+	if _player != null and _player._touch_move.length() > 0.05:
+		input_vec = _player._touch_move
+	return input_vec
+
 # ---------------- 骑马 ----------------
 
 func toggle_ride() -> void:
@@ -244,10 +251,7 @@ func _process_riding(delta: float) -> void:
 	_player.global_position = horse.global_position + Vector3(0, 1.6, 0)
 	_player._visual_root.rotation.y = horse.rotation.y
 	var hb := horse as CharacterBody3D
-	var input_vec := Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
-	# 触屏摇杆
-	if EventBus.has_meta("touch_move"):
-		pass
+	var input_vec := _read_move_input()
 	var throttle := -input_vec.y
 	var steer := input_vec.x
 	var max_speed := 12.0
@@ -308,7 +312,7 @@ func _process_gliding(delta: float) -> void:
 	if _player.is_on_floor():
 		_set_gliding(false)
 		return
-	var input_vec := Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
+	var input_vec := _read_move_input()
 	var rig := _player.get_node_or_null("CameraRig")
 	var yaw: float = rig.rotation.y if rig else 0.0
 	var input_dir := Vector3(input_vec.x, 0.0, input_vec.y).rotated(Vector3.UP, yaw)
@@ -375,7 +379,7 @@ func _process_climbing(delta: float) -> void:
 		return
 	_climb_wall_pos = res["position"]
 	_climb_normal = res["normal"]
-	var input_vec := Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
+	var input_vec := _read_move_input()
 	var climb_dir := Vector3.UP * (-input_vec.y)
 	# 沿墙横向移动
 	var side := _climb_normal.cross(Vector3.UP).normalized()

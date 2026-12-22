@@ -171,10 +171,10 @@ text = "滑翔"
 
 [node name="ClimbBtn" type="Button" parent="ControlsRoot/ActionButtons"]
 layout_mode = 0
-offset_left = 148.0
-offset_top = 12.0
-offset_right = 216.0
-offset_bottom = 76.0
+offset_left = -74.0
+offset_top = 82.0
+offset_right = -6.0
+offset_bottom = 146.0
 text = "攀爬"
 
 [node name="HeavyBtn" type="Button" parent="ControlsRoot/ActionButtons"]

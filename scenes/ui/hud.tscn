@@ -63,6 +63,13 @@ theme_override_styles/fill = SubResource("Style_stamina_fill")
 value = 100.0
 show_percentage = false
 
+[node name="SettingsBtn" type="Button" parent="."]
+offset_left = 94.0
+offset_top = 88.0
+offset_right = 162.0
+offset_bottom = 140.0
+text = "设置"
+
 [node name="BagBtn" type="Button" parent="."]
 offset_left = 20.0
 offset_top = 88.0
@@ -168,6 +175,30 @@ offset_right = 44.0
 offset_bottom = 116.0
 text = "交互"
 
+[node name="RideBtn" type="Button" parent="ControlsRoot/ActionButtons"]
+layout_mode = 0
+offset_left = 70.0
+offset_top = -116.0
+offset_right = 138.0
+offset_bottom = -52.0
+text = "骑马"
+
+[node name="GlideBtn" type="Button" parent="ControlsRoot/ActionButtons"]
+layout_mode = 0
+offset_left = 148.0
+offset_top = -116.0
+offset_right = 216.0
+offset_bottom = -52.0
+text = "滑翔"
+
+[node name="ClimbBtn" type="Button" parent="ControlsRoot/ActionButtons"]
+layout_mode = 0
+offset_left = 148.0
+offset_top = 12.0
+offset_right = 216.0
+offset_bottom = 76.0
+text = "攀爬"
+
 [node name="HeavyBtn" type="Button" parent="ControlsRoot/ActionButtons"]
 layout_mode = 0
 offset_left = -74.0
@@ -200,7 +231,11 @@ offset_right = 216.0
 offset_bottom = 146.0
 text = "锁定"
 
+[connection signal="pressed" from="SettingsBtn" to="." method="_on_settings_pressed"]
 [connection signal="pressed" from="BagBtn" to="." method="_on_bag_pressed"]
+[connection signal="pressed" from="ControlsRoot/ActionButtons/RideBtn" to="." method="_on_ride_pressed"]
+[connection signal="pressed" from="ControlsRoot/ActionButtons/GlideBtn" to="." method="_on_glide_pressed"]
+[connection signal="pressed" from="ControlsRoot/ActionButtons/ClimbBtn" to="." method="_on_climb_pressed"]
 [connection signal="pressed" from="ControlsRoot/ActionButtons/AttackBtn" to="." method="_on_attack_pressed"]
 [connection signal="pressed" from="ControlsRoot/ActionButtons/JumpBtn" to="." method="_on_jump_pressed"]
 [connection signal="pressed" from="ControlsRoot/ActionButtons/DodgeBtn" to="." method="_on_dodge_pressed"]

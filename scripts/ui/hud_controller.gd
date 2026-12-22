@@ -67,6 +67,18 @@ func _on_aim_pressed() -> void:
 func _on_bag_pressed() -> void:
 	EventBus.player_action_requested.emit("backpack")
 
+func _on_settings_pressed() -> void:
+	EventBus.player_action_requested.emit("settings")
+
+func _on_ride_pressed() -> void:
+	EventBus.player_action_requested.emit("ride")
+
+func _on_glide_pressed() -> void:
+	EventBus.player_action_requested.emit("glide")
+
+func _on_climb_pressed() -> void:
+	EventBus.player_action_requested.emit("climb")
+
 func _on_lock_pressed() -> void:
 	var player := get_tree().get_first_node_in_group("player")
 	if player and is_instance_valid(player):

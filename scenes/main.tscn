@@ -19,6 +19,7 @@
 [ext_resource type="Script" path="res://scripts/ui/map_ui.gd" id="17_map"]
 [ext_resource type="Script" path="res://scripts/world/weather_system.gd" id="18_weather"]
 [ext_resource type="Script" path="res://scripts/world/player_extra_movement.gd" id="19_extra_move"]
+[ext_resource type="Script" path="res://scripts/ui/settings_ui.gd" id="20_settings"]
 
 [sub_resource type="ShaderMaterial" id="Mat_sky"]
 shader = ExtResource("2_sky_shader")
@@ -139,3 +140,6 @@ script = ExtResource("14_death")
 
 [node name="MapUI" type="CanvasLayer" parent="."]
 script = ExtResource("17_map")
+
+[node name="SettingsUI" type="CanvasLayer" parent="."]
+script = ExtResource("20_settings")

@@ -4,7 +4,6 @@
 [ext_resource type="Shader" path="res://shaders/stylized_sky.gdshader" id="2_sky_shader"]
 [ext_resource type="Shader" path="res://shaders/terrain_stylized.gdshader" id="3_terrain_shader"]
 [ext_resource type="Script" path="res://scripts/world/terrain_chunk.gd" id="4_terrain"]
-[ext_resource type="Script" path="res://scripts/world/landmark_builder.gd" id="5_landmarks"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="6_player"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="7_hud"]
 [ext_resource type="Shader" path="res://shaders/stylized_grass.gdshader" id="8_grass_shader"]
@@ -20,6 +19,8 @@
 [ext_resource type="Script" path="res://scripts/world/weather_system.gd" id="18_weather"]
 [ext_resource type="Script" path="res://scripts/world/player_extra_movement.gd" id="19_extra_move"]
 [ext_resource type="Script" path="res://scripts/ui/settings_ui.gd" id="20_settings"]
+[ext_resource type="Script" path="res://scripts/world/lod_manager.gd" id="21_lod"]
+[ext_resource type="Script" path="res://scripts/world/distant_scenery.gd" id="22_distant"]
 
 [sub_resource type="ShaderMaterial" id="Mat_sky"]
 shader = ExtResource("2_sky_shader")
@@ -82,10 +83,6 @@ directional_shadow_max_distance = 120.0
 script = ExtResource("4_terrain")
 terrain_material = SubResource("Mat_terrain")
 
-[node name="Landmarks" type="Node3D" parent="."]
-script = ExtResource("5_landmarks")
-terrain_path = NodePath("../Terrain")
-
 [node name="GrassField" type="MultiMeshInstance3D" parent="."]
 script = ExtResource("9_grass_field")
 terrain_path = NodePath("../Terrain")
@@ -109,6 +106,12 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 material = SubResource("Mat_post_fx")
+
+[node name="DistantScenery" type="Node3D" parent="."]
+script = ExtResource("22_distant")
+
+[node name="LodManager" type="Node" parent="."]
+script = ExtResource("21_lod")
 
 [node name="BiomeLandmarks" type="Node3D" parent="."]
 script = ExtResource("15_biome_landmarks")
